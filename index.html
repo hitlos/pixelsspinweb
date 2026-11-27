@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelsSpin – Retro Pixel Slots</title>
+  <meta name="description" content="PixelsSpin: free-to-play retro pixel-art slot machine game for Android. No real money gambling." />
+
+  <link rel="canonical" href="https://pixelsspin.com/" />
+
+  <!-- Social share preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pixelsspin.com/" />
+  <meta property="og:title" content="PixelsSpin – Retro Pixel Slots" />
+  <meta property="og:description" content="Spin pixel-art slots for free. Get it on Google Play." />
+  <meta property="og:image" content="https://pixelsspin.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b1a4a" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #ffd23f;
+      --gold-dark: #c98a00;
+      --green: #1fa64a;
+      --green-dark: #0c6b2b;
+      --navy: #0b1a4a;
+      --ink: #05091f;
+      --text: #fff6d5;
+      --muted: #b9c2e8;
+      --px: 4px; /* pixel unit for borders/shadows */
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      /* Fallback gradient shows if the image is slow or missing */
+      background:
+        linear-gradient(rgba(5, 9, 31, 0.35), rgba(5, 9, 31, 0.75)),
+        url('casino-bg.jpg') center / cover no-repeat fixed,
+        radial-gradient(circle at 50% 30%, #1d3a8f, var(--navy) 60%, var(--ink));
+      color: var(--text);
+      font-family: 'VT323', monospace;   /* readable pixel font for body text */
+      font-size: 22px;
+      line-height: 1.3;
+      text-align: center;
+      image-rendering: pixelated;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, .btn, .badge {
+      font-family: 'Press Start 2P', monospace;  /* chunky font only for display text */
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 20px 24px;
+    }
+
+    /* ---------- Hero ---------- */
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 8px 12px;
+      background: var(--ink);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(20px, 5vw, 44px);
+      line-height: 1.3;
+      margin: 0 0 16px;
+      color: var(--gold);
+      text-shadow:
+        var(--px) var(--px) 0 #a33b00,
+        calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+    }
+
+    .tagline {
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--text);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 4vw, 40px);
+      margin: 0 auto 28px;
+    }
+
+    .treasure {
+      width: clamp(56px, 12vw, 110px);
+      animation: bob 2.4s steps(6) infinite;
+    }
+    .treasure.right { animation-delay: 1.2s; }
+
+    .slot {
+      width: clamp(220px, 40vw, 340px);
+      filter: drop-shadow(0 0 24px rgba(255, 210, 63, 0.45));
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ---------- CTA button ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(12px, 2vw, 16px);
+      padding: 18px 28px;
+      color: #fff;
+      background: var(--green);
+      text-decoration: none;
+      border: var(--px) solid var(--ink);
+      box-shadow:
+        inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--green-dark),
+        inset var(--px) var(--px) 0 #5ee38a,
+        0 0 0 var(--px) var(--gold),
+        calc(var(--px) * 2) calc(var(--px) * 2) 0 calc(var(--px) * 1) var(--ink);
+      transition: transform 0.08s steps(2);
+    }
+    .btn:hover  { background: #26bd56; transform: translateY(-2px); }
+    .btn:active { transform: translate(var(--px), var(--px)); }
+    .btn:focus-visible { outline: 3px dashed var(--gold); outline-offset: 8px; }
+    .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .cta-note {
+      font-size: 20px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ---------- Features ---------- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 56px;
+    }
+
+    .card {
+      background: rgba(5, 9, 31, 0.82);
+      border: var(--px) solid var(--gold);
+      box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+      padding: 22px 18px;
+    }
+    .card .icon { font-size: 36px; line-height: 1; margin-bottom: 10px; }
+    .card h2 {
+      font-size: 12px;
+      color: var(--gold);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+    .card p { margin: 0; color: var(--text); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: rgba(5, 9, 31, 0.9);
+      border-top: var(--px) solid var(--gold-dark);
+      padding: 20px;
+      font-size: 20px;
+      color: var(--muted);
+    }
+    footer nav { margin-bottom: 10px; }
+    footer a {
+      color: var(--gold);
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover, footer a:focus-visible { text-decoration: underline; }
+    .disclaimer { font-size: 18px; max-width: 640px; margin: 8px auto; }
+
+    /* ---------- Age gate ---------- */
+    #age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;               /* JS shows it only if needed – no flash */
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 9, 31, 0.96);
+    }
+    #age-gate.open { display: flex; }
+
+    .gate-box {
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 24px;
+      background: var(--navy);
+      border: var(--px) solid var(--gold);
+      box-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 #000;
+    }
+    .gate-box h2 {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--gold);
+      margin: 0 0 12px;
+    }
+    .gate-box p { margin: 0 0 24px; color: var(--muted); }
+    .gate-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .gate-actions .btn { padding: 14px 20px; font-size: 12px; }
+    .btn.secondary {
+      background: #3a3f5c;
+      box-shadow:
+        inset calc(var(--px) * -1) calc(var(--px) * -1) 0 #24283d,
+        inset var(--px) var(--px) 0 #5b6185,
+        calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--ink);
+    }
+    .btn.secondary:hover { background: #4a5075; }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 520px) {
+      body {
+        font-size: 20px;
+        background:
+          linear-gradient(rgba(5, 9, 31, 0.72), rgba(5, 9, 31, 0.85)),
+          url('casino-bg.jpg') center top / cover no-repeat,
+          var(--navy);
+      }
+      h1 { text-shadow: 3px 3px 0 var(--ink); }
+      main { padding-top: 24px; }
+      .treasure { display: none; }   /* give the slot machine the space */
+      .features { margin-top: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .treasure { animation: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Age gate (shown once, choice remembered) -->
+  <div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-box">
+      <h2 id="gate-title">Are you 13 or older?</h2>
+      <p>PixelsSpin is a casino-style game for ages 13+.</p>
+      <div class="gate-actions">
+        <button class="btn" id="gate-yes" type="button">Yes, I'm 13+</button>
+        <button class="btn secondary" id="gate-no" type="button">No</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <span class="badge">★ FREE TO PLAY ★</span>
+    <h1>Welcome to<br />PixelsSpin!</h1>
+    <p class="tagline">Pull the lever on a retro pixel-art slot machine. Line up cherries, bars and sevens to rack up coins.</p>
+
+    <div class="stage">
+      <img class="treasure" src="gold-left.png" alt="" />
+      <img class="slot" src="slot-machine.png" alt="PixelsSpin pixel-art slot machine" />
+      <img class="treasure right" src="gold-right.png" alt="" />
+    </div>
+
+    <a class="btn"
+       href="https://play.google.com/store/apps/details?id=com.pixelsspin.app"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2v20l17-10L4 2zm2 3.5L15.5 12 6 18.5v-13z"/></svg>
+      Get it on Google Play
+    </a>
+    <p class="cta-note">Android · Free download</p>
+
+    <section class="features" aria-label="Features">
+      <div class="card">
+        <div class="icon" aria-hidden="true">🪙</div>
+        <h2>10,000 Free Coins</h2>
+        <p>Start spinning right away with a full bank of free coins.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🍒</div>
+        <h2>Classic Symbols</h2>
+        <p>Cherries, lemons, bars and sevens, with retro coin sounds.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">7️⃣</div>
+        <h2>Triple 7 Jackpot</h2>
+        <p>Line up three sevens to win 2,000 coins in one spin.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:pixelsspin@gmail.com">Contact</a>
+    </nav>
+    <p class="disclaimer">PixelsSpin is for entertainment only. It does not offer real-money gambling or prizes. Coins have no cash value and cannot be bought, sold or exchanged.</p>
+    <p>&copy; <span id="year">2025</span> PixelsSpin. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'pixelsspin-age-ok';
+      var gate = document.getElementById('age-gate');
+      var yes = document.getElementById('gate-yes');
+      var no = document.getElementById('gate-no');
+
+      var accepted = false;
+      try { accepted = localStorage.getItem(KEY) === '1'; } catch (e) {}
+
+      if (!accepted) {
+        gate.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        yes.focus();
+      }
+
+      yes.addEventListener('click', function () {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        gate.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+
+      no.addEventListener('click', function () {
+        window.location.href = 'https://www.google.com';
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
