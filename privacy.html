@@ -66,14 +66,15 @@
         <p class="subtitle">for <strong>PixelsSpin</strong></p>
       </div></div>
 
-      <p class="notice"><strong>Summary:</strong> PixelsSpin shows ads via Google AdMob and stores your game progress locally on your device. We do not collect account information, contacts, or precise location.</p>
+      <p class="notice"><strong>Summary:</strong> PixelsSpin shows ads via Google AdMob, measures gameplay with Google Firebase Analytics, and runs an optional leaderboard with Google Firebase. Your coins and progress stay on your device. There are no accounts or passwords, and we do not collect your email, contacts, or precise location.</p>
 
       <nav class="toc" aria-label="Table of contents">
         <a href="#who">Who we are</a>
         <a href="#data">Data we handle</a>
+        <a href="#firebase">Leaderboard & analytics (Firebase)</a>
         <a href="#ads">Advertising (AdMob)</a>
         <a href="#local">Local storage & retention</a>
-        <a href="#controls">Your choices</a>
+        <a href="#controls">Your choices & deleting data</a>
         <a href="#children">Children’s privacy</a>
         <a href="#changes">Changes</a>
         <a href="#contact">Contact</a>
@@ -90,20 +91,35 @@
         <li><a href="https://www.google.com/about/company/user-consent-policy/" rel="noopener" target="_blank">EU User Consent Policy</a> (if applicable)</li>
       </ul>
 
-      <h3>Collected by us</h3>
+      <h3>Collected through Google Firebase</h3>
       <ul>
-        <li><strong>Game progress & coins</strong> — stored locally on your device using Android <code class="kbd">SharedPreferences</code>. This data is not transmitted to our servers.</li>
+        <li><strong>Anonymous player ID</strong> — when the game starts, Firebase Authentication creates a random anonymous ID for your install. It is not linked to your Google account, email, or phone number.</li>
+        <li><strong>Leaderboard name and scores</strong> — only if you open the leaderboard and choose a name. We store that name with your scores (today's points, level, daily streak, best win) in Google Cloud Firestore. Your name and scores are <strong>visible to other players</strong>. Please don't use your real name or personal details as your leaderboard name.</li>
+        <li><strong>Usage and diagnostics</strong> — Firebase Analytics records how the game is used (for example sessions, level-ups, jackpots, bonuses collected, and ads watched) along with device information such as model, OS version, and approximate country, to help us improve the game.</li>
       </ul>
 
-      <p>We do <strong>not</strong> collect your name, email, contacts, precise location, or other personal identifiers beyond the advertising ID collected by AdMob.</p>
+      <h3>Stored only on your device</h3>
+      <ul>
+        <li><strong>Game progress & coins</strong> — stored locally using Android <code class="kbd">SharedPreferences</code>. This data is not sent to us.</li>
+      </ul>
+
+      <p>We do <strong>not</strong> collect your email, contacts, photos, precise location, or payment information, and we do not sell your data.</p>
+
+      <h2 id="firebase">Leaderboard & analytics (Firebase)</h2>
+      <p>The leaderboard and analytics are provided by <a href="https://firebase.google.com/" rel="noopener" target="_blank">Google Firebase</a>, which processes this data on our behalf. Data is sent over encrypted (HTTPS) connections. See <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Privacy and Security in Firebase</a>.</p>
+      <ul>
+        <li><strong>Leaderboard data</strong> is kept while the game is active, or until you ask us to delete it. Daily boards hold that day's points.</li>
+        <li><strong>Analytics data</strong> is kept by Google for a limited period (up to 14 months) and then deleted automatically.</li>
+        <li>We may remove leaderboard names that are offensive or impersonate others.</li>
+      </ul>
 
       <h2 id="ads">Advertising (AdMob)</h2>
       <p>AdMob provides interest‑based and contextual ads. Depending on your region and settings, you may see a consent prompt or an in‑ad “Why this ad?”/“AdChoices” control to manage preferences. You can also reset your device’s advertising ID or disable ad personalization (see <em>Your choices</em> below).</p>
 
       <h2 id="local">Local storage & retention</h2>
       <ul>
-        <li><strong>Where stored:</strong> On your device only.</li>
-        <li><strong>What stored:</strong> Coin balance and basic gameplay state.</li>
+        <li><strong>Where stored:</strong> On your device.</li>
+        <li><strong>What stored:</strong> Coin balance, level, daily bonus streak, settings, and basic gameplay state.</li>
         <li><strong>How long:</strong> Until you uninstall the app or clear data.</li>
       </ul>
 
@@ -115,6 +131,9 @@
         <li>Tap <em>Storage</em> → <em>Clear data</em>.</li>
       </ol>
       <p>If provided in‑app, a <em>Reset Game Data</em> button will also clear local preferences.</p>
+
+      <h3>Delete your leaderboard data</h3>
+      <p>Email <a href="mailto:pixelsspin@gmail.com?subject=Delete%20my%20PixelsSpin%20data">pixelsspin@gmail.com</a> with your leaderboard name and we will delete your name, scores, and anonymous player ID within 30 days. Full steps: <a href="delete-data.html">Delete your data</a>.</p>
 
       <h3>Ads & advertising ID</h3>
       <ul>
@@ -131,7 +150,7 @@
       <h2 id="contact">Contact us</h2>
       <p>Questions about privacy? Email us at <a href="mailto:pixelsspin@gmail.com">pixelsspin@gmail.com</a>.</p>
 
-      <p class="footer">Last updated: 11 Aug 2025</p>
+      <p class="footer">Last updated: 2 Dec 2026</p>
     </section>
   </main>
 </body>
